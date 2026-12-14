@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+const links = [
+  SITE.email && { label: 'Email', value: SITE.email, href: `mailto:${SITE.email}`, color: 'var(--coral)' },
+  { label: 'GitHub', value: '@' + SITE.handle, href: SITE.github, color: 'var(--sun)' },
+  SITE.linkedin && { label: 'LinkedIn', value: 'Connect with me', href: SITE.linkedin, color: 'var(--sky)' },
+].filter(Boolean) as { label: string; value: string; href: string; color: string }[];
+---
+<Layout title="Contact" description="Get in touch.">
+  <section class="wrap page-title">
+    <h1>Let's talk</h1>
+    <p class="lead">Open to collaborations, competitions and good conversations. The best way to reach me is on GitHub.</p>
+  </section>
+  <section class="wrap grid">
+    {links.map((l) => (
+      <a class="tile" href={l.href} style={`background:${l.color}`}>
+        <span>{l.label}</span>
+        <strong>{l.value}</strong>
+      </a>
+    ))}
+  </section>
+</Layout>
+<style>
+  .tile {
+    display: flex; flex-direction: column; gap: .3rem; text-decoration: none; color: #17141f;
+    padding: 1.5rem; border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+    transition: transform .15s; overflow-wrap: anywhere;
+  }
+  .tile:hover { transform: translateY(-4px); }
+  .tile span { font-weight: 700; text-transform: uppercase; font-size: .85rem; letter-spacing: .08em; }
+  .tile strong { font-family: var(--display); font-size: 1.5rem; }
+</style>

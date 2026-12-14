@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { data } = Astro.props.project;
+---
+<article class={`card ${data.color}`}>
+  <h3>{data.title}</h3>
+  <p>{data.description}</p>
+  <ul class="chips">{data.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+  <div class="links">
+    {data.live && <a href={data.live}>Live site ↗</a>}
+    {data.repo && <a href={data.repo}>Code ↗</a>}
+  </div>
+</article>
+<style>
+  .card {
+    display: flex; flex-direction: column; gap: .8rem;
+    padding: 1.5rem; border: var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); color: #17141f; transition: transform .15s;
+  }
+  .card:hover { transform: rotate(-1deg) translateY(-4px); }
+  .coral { background: var(--coral); } .sun { background: var(--sun); } .mint { background: var(--mint); }
+  .sky { background: var(--sky); } .lilac { background: var(--lilac); }
+  h3 { margin: 0; } p { margin: 0; flex: 1; }
+  .chip { color: #17141f; background: #fff8ec; }
+  .links { display: flex; gap: 1.2rem; font-weight: 700; }
+</style>

@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title="Projects" description="Things I have built.">
+  <section class="wrap page-title">
+    <h1>Projects</h1>
+    <p class="lead">Things I have built while learning.</p>
+  </section>
+  <section class="wrap">
+    <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
+  </section>
+</Layout>
